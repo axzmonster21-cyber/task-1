@@ -1,0 +1,62 @@
+import re
+
+def check_password_strength(password):
+    length = len(password)
+    has_upper = bool(re.search(r'[A-Z]', password))
+    has_lower = bool(re.search(r'[a-z]', password))
+    has_digit = bool(re.search(r'[0-9]', password))
+    has_symbol = bool(re.search(r'[!@#$%^&*(),.?":{}|<>_\-+=~`\[\];\'\\/]', password))
+
+    # Count how many character-type criteria are met
+    criteria_met = sum([has_upper, has_lower, has_digit, has_symbol])
+
+    # Determine strength
+    if length < 6:
+        strength = "Weak"
+    elif length >= 6 and length < 10:
+        if criteria_met >= 3:
+            strength = "Medium"
+        else:
+            strength = "Weak"
+    else:  # length >= 10
+        if criteria_met >= 3:
+            strength = "Strong"
+        elif criteria_met == 2:
+            strength = "Medium"
+        else:
+            strength = "Weak"
+
+    return strength, {
+        "length": length,
+        "has_upper": has_upper,
+        "has_lower": has_lower,
+        "has_digit": has_digit,
+        "has_symbol": has_symbol
+    }
+
+
+def main():
+    print("=== Password Strength Checker ===\n")
+    password = input("Enter a password to check: ")
+
+    strength, details = check_password_strength(password)
+
+    print("\n--- Analysis ---")
+    print(f"Length: {details['length']} characters")
+    print(f"Contains uppercase letter: {'Yes' if details['has_upper'] else 'No'}")
+    print(f"Contains lowercase letter: {'Yes' if details['has_lower'] else 'No'}")
+    print(f"Contains number: {'Yes' if details['has_digit'] else 'No'}")
+    print(f"Contains symbol: {'Yes' if details['has_symbol'] else 'No'}")
+
+    print(f"\nPassword Strength: {strength}")
+
+    if strength == "Weak":
+        print("Tip: Use at least 8-10 characters with a mix of uppercase, numbers, and symbols.")
+    elif strength == "Medium":
+        print("Tip: Add more character variety or length to make it Strong.")
+    else:
+        print("Great! Your password is strong.")
+
+
+if __name__ == "__main__":
+    main()
